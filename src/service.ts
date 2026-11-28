@@ -61,18 +61,21 @@ export async function perfomSavePreset(
   presetDescription: string,
   contentConfig: Record<string, any>,
   presetId?: string,
+  options?: { skipAuth?: boolean },
 ) {
   if (!presetDescription || !presetName || !contentConfig) {
     return { success: false, data: "Missing required preset fields" };
   }
 
   try {
-    const user = await getAuthenticatedUser();
-    if (!user) {
-      return {
-        success: false,
-        data: "Unauthorized: You must be logged in to save a preset.",
-      };
+    if (!options?.skipAuth) {
+      const user = await getAuthenticatedUser();
+      if (!user) {
+        return {
+          success: false,
+          data: "Unauthorized: You must be logged in to save a preset.",
+        };
+      }
     }
 
     if (!presetId) {

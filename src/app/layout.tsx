@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { parseMainConfigVars } from "./utils";
-import React from "react";
 import { db } from "@/db";
 import { configProfiles } from "@/db/schema";
 import { eq } from "drizzle-orm";
