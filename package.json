@@ -2,6 +2,10 @@
   "name": "dyvix-portofolio",
   "version": "0.2.5",
   "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*.ts"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +15,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "createsuperuser": "tsx --env-file=.env.local scripts/createsuperuser.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -29,6 +34,7 @@
     "simple-icons": "^16.36.0"
   },
   "devDependencies": {
+    "@inquirer/prompts": "^8.8.1",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.19.43",

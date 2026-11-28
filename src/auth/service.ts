@@ -3,7 +3,6 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { eq, or } from "drizzle-orm";
 import { signAuthToken } from "./jwt";
-import { SaveToken } from "./actions";
 
 export async function loginUser(username: string, password: string) {
   const [user] = await db
