@@ -16,7 +16,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "createsuperuser": "tsx --env-file=.env.local scripts/createsuperuser.ts"
+    "createsuperuser": "tsx --env-file=.env.local scripts/createsuperuser.ts",
+    "wipe-db": "tsx --env-file=.env.local scripts/wipe-db.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
