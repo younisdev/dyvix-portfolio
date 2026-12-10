@@ -1,10 +1,28 @@
-export function parseMainConfigVars(config: Record<string, any>) {
-  const jsonString = JSON.stringify(config);
+export function parseMainConfigVars<T extends object>(config: T): T {
+  const variables = config as Record<string, unknown>;
 
-  const parsedString = jsonString.replace(/\${(\w+)}/g, (_, key) => {
-    return config[key] || "";
-  });
-  return JSON.parse(parsedString);
+  function interpolate(value: unknown): unknown {
+    if (typeof value === "string") {
+      return value.replace(/\$\{(\w+)\}/g, (_, key: string) => {
+        const replacement = variables[key];
+        return replacement == null ? "" : String(replacement);
+      });
+    }
+
+    if (Array.isArray(value)) {
+      return value.map(interpolate);
+    }
+
+    if (typeof value === "object" && value !== null) {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, child]) => [key, interpolate(child)]),
+      );
+    }
+
+    return value;
+  }
+
+  return interpolate(config) as T;
 }
 
 export function parseThemePropertyconfig(

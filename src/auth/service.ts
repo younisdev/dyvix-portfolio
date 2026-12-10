@@ -11,7 +11,7 @@ export async function loginUser(username: string, password: string) {
     .where(eq(users.username, username))
     .limit(1);
 
-  if (!user) {
+  if (!user || !user.active) {
     throw new Error("Invalid username or password.");
   }
 
