@@ -6,13 +6,23 @@ import { verifyAuthToken } from "./jwt";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { RequireOwner } from "./guard";
+import { sql } from "drizzle-orm";
+
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "23505"
+  );
+}
 
 export async function handleLoginAction(username: string, password: string) {
   try {
     const result = await loginUser(username, password);
-    await SaveToken(result, username);
+    await saveToken(result, username);
     return { success: true };
-  } catch (error: any) {
+  } catch {
     return { success: false, error: "Invalid usernam or password" };
   }
 }
@@ -24,15 +34,19 @@ export async function handleRegisterAction(
 ) {
   try {
     const token = await db.transaction(async (tx) => {
-      if (await hasOwner(tx)) throw new Error("Access denied!");
+      await tx.execute(sql`select pg_advisory_xact_lock(7321542)`);
+      if (await hasAnyUser(tx)) throw new Error("Access denied!");
       return await registerUser(username, email, password, tx);
     });
 
-    await SaveToken(token, username);
+    await saveToken(token, username);
 
     return { success: true };
-  } catch (error: any) {
-    if (error?.message === "Access denied!" || error?.code === "23505") {
+  } catch (error) {
+    if (
+      (error instanceof Error && error.message === "Access denied!") ||
+      isUniqueViolation(error)
+    ) {
       return { success: false, error: "Access denied!" };
     }
 
@@ -56,12 +70,12 @@ export async function handleCreateUserAction(
     });
 
     return { success: true };
-  } catch (error: any) {
-    if (error?.code === "23505") {
+  } catch (error) {
+    if (isUniqueViolation(error)) {
       return { success: false, error: "Username or email already exists." };
     }
 
-    if (error?.message === "Access denied!") {
+    if (error instanceof Error && error.message === "Access denied!") {
       return { success: false, error: "Access denied!" };
     }
 
@@ -72,7 +86,7 @@ export async function handleCreateUserAction(
   }
 }
 
-export async function SaveToken(token: string, username: string) {
+async function saveToken(token: string, username: string) {
   const cookieStore = await cookies();
 
   cookieStore.set("dyvix-token", JSON.stringify({ username, token }), {
@@ -84,7 +98,7 @@ export async function SaveToken(token: string, username: string) {
   });
 }
 
-export async function getToken() {
+async function getToken() {
   const cookieStore = await cookies();
   return cookieStore.get("dyvix-token")?.value;
 }
@@ -110,7 +124,7 @@ export async function getAuthenticatedUser() {
   }
 }
 
-export async function hasOwner(tx: DbOrTx = db) {
+async function hasAnyUser(tx: DbOrTx = db) {
   try {
     const [existingUsers] = await tx.select().from(users).limit(1);
     return !!existingUsers;
@@ -118,4 +132,8 @@ export async function hasOwner(tx: DbOrTx = db) {
     console.error("Database check failed, failing closed:", error);
     return true;
   }
+}
+
+export async function hasOwner() {
+  return hasAnyUser();
 }

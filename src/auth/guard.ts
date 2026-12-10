@@ -1,4 +1,3 @@
-import { error } from "console";
 import { getAuthenticatedUser } from "./actions";
 import { db } from "@/db";
 import { users } from "@/db/schema";
@@ -15,7 +14,9 @@ export async function RequireOwner() {
     .where(eq(users.id, session.userID as string))
     .limit(1);
 
-  if (!user.superUser) throw new Error("Forbidden");
+  if (!user || !user.active || !user.superUser) {
+    throw new Error("Forbidden");
+  }
 
   return user;
 }

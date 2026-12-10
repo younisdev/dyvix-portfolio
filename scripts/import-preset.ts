@@ -1,4 +1,4 @@
-import { perfomSavePreset } from "@/service";
+import { savePresetRecord } from "@/preset-service";
 import { confirm, input } from "@inquirer/prompts";
 import { styleText } from "node:util";
 import localConfig from "../dyvix.config.json";
@@ -33,12 +33,10 @@ try {
 }
 
 try {
-  const res = await perfomSavePreset(
+  const res = await savePresetRecord(
     presetName,
     presetDescription,
     localConfig,
-    undefined,
-    { skipAuth: true },
   );
 
   if (!res.success) {

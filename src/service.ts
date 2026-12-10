@@ -1,6 +1,6 @@
 "use server";
 
-import { and, desc, eq, gte } from "drizzle-orm";
+import { and, count, desc, eq, gte } from "drizzle-orm";
 import { db } from "./db";
 import {
   configProfiles,
@@ -8,11 +8,12 @@ import {
   reposInformationCache,
   users,
 } from "./db/schema";
-import { getAuthenticatedUser } from "./auth/actions";
 import { RequireOwner } from "./auth/guard";
+import { savePresetRecord } from "./preset-service";
 
 export async function getPresetData() {
   try {
+    await RequireOwner();
     const presets = await db
       .select()
       .from(configProfiles)
@@ -43,75 +44,23 @@ export async function deletePreset(
   }
 }
 
-export async function isValidPreset(presetName: string) {
-  try {
-    const [isPreset] = await db
-      .select()
-      .from(configProfiles)
-      .where(eq(configProfiles.profileName, presetName));
-
-    return !!isPreset;
-  } catch (err) {
-    return false;
-  }
-}
-
 export async function perfomSavePreset(
   presetName: string,
   presetDescription: string,
-  contentConfig: Record<string, any>,
+  contentConfig: unknown,
   presetId?: string,
-  options?: { skipAuth?: boolean },
 ) {
-  if (!presetDescription || !presetName || !contentConfig) {
-    return { success: false, data: "Missing required preset fields" };
-  }
-
   try {
-    if (!options?.skipAuth) {
-      const user = await getAuthenticatedUser();
-      if (!user) {
-        return {
-          success: false,
-          data: "Unauthorized: You must be logged in to save a preset.",
-        };
-      }
-    }
-
-    if (!presetId) {
-      const nameExists = await isValidPreset(presetName);
-      if (nameExists) {
-        return {
-          success: false,
-          data: "A preset with this name already exists.",
-        };
-      }
-
-      const newPreset = await db
-        .insert(configProfiles)
-        .values({
-          profileName: presetName,
-          description: presetDescription,
-          contentConfig: contentConfig,
-        })
-        .returning();
-      return { success: true, data: newPreset[0] };
-    } else {
-      const updatedPreset = await db
-        .update(configProfiles)
-        .set({
-          profileName: presetName,
-          description: presetDescription,
-          contentConfig: contentConfig,
-          updatedAt: new Date(),
-        })
-        .where(eq(configProfiles.id, presetId))
-        .returning();
-      return { success: true, data: updatedPreset[0] };
-    }
+    await RequireOwner();
+    return await savePresetRecord(
+      presetName,
+      presetDescription,
+      contentConfig,
+      presetId,
+    );
   } catch (err) {
     console.error("Error saving Preset", err);
-    return { success: false, data: "Failed to save new Preset" };
+    return { success: false, data: "Failed to save preset." };
   }
 }
 
@@ -260,7 +209,12 @@ async function getCachedData(
 }
 
 export async function fetchRepoData(repo: string, targetUser: string) {
-  if (!repo || !targetUser) return;
+  if (
+    !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) ||
+    !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(targetUser)
+  ) {
+    throw new Error("Invalid GitHub repository or username.");
+  }
 
   const cachedData = await getCachedData(
     { repo: repo, user: targetUser },
@@ -268,7 +222,6 @@ export async function fetchRepoData(repo: string, targetUser: string) {
   );
 
   if (cachedData && Object.values(cachedData).every((v) => v !== undefined)) {
-    console.log("cache found");
     return cachedData;
   }
 
@@ -281,29 +234,39 @@ export async function fetchRepoData(repo: string, targetUser: string) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
   try {
+    const repoUrl = `https://api.github.com/repos/${repo
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/")}`;
+    const pullRequestUrl = new URL("https://api.github.com/search/issues");
+    pullRequestUrl.searchParams.set(
+      "q",
+      `type:pr author:${targetUser} repo:${repo}`,
+    );
+    const commitsUrl = new URL("https://api.github.com/search/commits");
+    commitsUrl.searchParams.set("q", `author:${targetUser} repo:${repo}`);
+
     const [repoDataRes, prDataRes, commitDataRes] = await Promise.all([
-      fetch(`https://api.github.com/repos/${repo}`, {
+      fetch(repoUrl, {
         headers: gitHeaders,
       }),
-      fetch(
-        `https://api.github.com/search/issues?q=type:pr+author:${targetUser}+repo:${repo}`,
-        {
-          headers: gitHeaders,
+      fetch(pullRequestUrl, {
+        headers: gitHeaders,
+      }),
+      fetch(commitsUrl, {
+        headers: {
+          ...gitHeaders,
+          Accept: "application/vnd.github.cloak-preview+json",
         },
-      ),
-      fetch(
-        `https://api.github.com/search/commits?q=author:${targetUser}+repo:${repo}`,
-        {
-          headers: {
-            ...gitHeaders,
-            Accept: "application/vnd.github.cloak-preview+json",
-          },
-        },
-      ),
+      }),
     ]);
 
-    if (!repoDataRes.ok || !prDataRes.ok || !commitDataRes.ok)
-      throw new Error("Failed to establish connectiong with git.");
+    const failedResponse = [repoDataRes, prDataRes, commitDataRes].find(
+      (response) => !response.ok,
+    );
+    if (failedResponse) {
+      throw new Error(`GitHub API request failed (${failedResponse.status}).`);
+    }
 
     const [repoData, prData, commitData] = await Promise.all([
       repoDataRes.json(),
@@ -316,16 +279,18 @@ export async function fetchRepoData(repo: string, targetUser: string) {
     await CacheContributionData({ repo: repo, user: targetUser }, data, "repo");
     return data;
   } catch (err) {
-    console.log(err);
-    throw new Error("Failed to establish connectiong with git.");
+    console.error("Failed to fetch GitHub contribution data:", err);
+    throw new Error("Failed to fetch GitHub contribution data.");
   }
 }
 
 export async function GetPresetsCount() {
   try {
-    const result = await db.select().from(configProfiles);
-
-    return { success: true, data: result.length };
+    await RequireOwner();
+    const [{ total }] = await db
+      .select({ total: count() })
+      .from(configProfiles);
+    return { success: true, data: total };
   } catch (err) {
     console.error("Error finding presets data count", err);
     return { success: false, data: "Failed to get presets count" };
@@ -333,9 +298,9 @@ export async function GetPresetsCount() {
 }
 export async function GetUsersCount() {
   try {
-    const result = await db.select().from(users);
-
-    return { success: true, data: result.length };
+    await RequireOwner();
+    const [{ total }] = await db.select({ total: count() }).from(users);
+    return { success: true, data: total };
   } catch (err) {
     console.error("Error finding users count", err);
     return { success: false, data: "Failed to get users count" };
@@ -344,9 +309,11 @@ export async function GetUsersCount() {
 
 export async function GetRepoCachCount() {
   try {
-    const result = await db.select().from(reposInformationCache);
-
-    return { success: true, data: result.length };
+    await RequireOwner();
+    const [{ total }] = await db
+      .select({ total: count() })
+      .from(reposInformationCache);
+    return { success: true, data: total };
   } catch (err) {
     console.error("Error finding cached repos count", err);
     return { success: false, data: "Failed to get cached repos count" };
