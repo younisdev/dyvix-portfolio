@@ -90,7 +90,7 @@ export default function BodyProjectsSection({
   return (
     <section
       id="project-section"
-      className="flex flex-wrap flex-col justify-center items-center gap-2 mt-32 w-full"
+      className="flex flex-wrap flex-col justify-center items-center gap-2 mt-20 md:mt-24 w-full"
       style={{ color: foregroundColor, ...projectThemesOverrides }}
       ref={containerRef}
     >
