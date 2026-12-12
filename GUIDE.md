@@ -95,6 +95,30 @@ Themes are registered per component in the [`registery`](https://github.com/youn
 
 Each section's `type` is looked up in `COMPONENT_MAP`, so adding a section takes four steps and no changes to the rendering pipeline. The example below adds a `testimonials` section.
 
+The built-in `contacts` section accepts a heading, subheading, optional availability status, and a list of links. Contact links support `https:`, `http:`, `mailto:`, and `tel:` URLs; optional `label` and `value` fields let you control the card title and displayed detail.
+
+```json
+"contacts": {
+  "type": "contacts",
+  "id": "contacts",
+  "heading": "Get in touch",
+  "subheading": "Have a project in mind? Let's talk.",
+  "status": {
+    "text": "Available for select projects",
+    "active": true
+  },
+  "content": [
+    {
+      "type": "Email",
+      "label": "Email me",
+      "value": "hello@example.com",
+      "url": "mailto:hello@example.com",
+      "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/maildotru.svg"
+    }
+  ]
+}
+```
+
 > Use the same lowercase name in all four places (map key, schema key, `type`, props interface). A mismatch means the section silently renders nothing.
 
 ### 1. Build the component

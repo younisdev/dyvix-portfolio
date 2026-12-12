@@ -140,7 +140,7 @@ export default function BodyContributionsSection({
       className="flex flex-wrap flex-col justify-center items-center gap-6 mt-32 w-full"
       style={{ color: foregroundColor, ...contributionThemesOverrides }}
     >
-      <h2 className="flex flex-wrap w-[90%] scroll-id-pointer" id={data?.id}>
+      <h2 className="flex flex-wrap w-[90%] scroll-id-pointer mb-16" id={data?.id}>
         <span className="section-header text-4xl font-bold">Contributions</span>
       </h2>
 

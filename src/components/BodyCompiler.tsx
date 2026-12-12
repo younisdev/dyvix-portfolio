@@ -15,6 +15,7 @@ const COMPONENT_MAP: Record<
   hero: lazy(() => import("./BodyComponents/hero")),
   projects: lazy(() => import("./BodyComponents/projects")),
   contributions: lazy(() => import("./BodyComponents/contributions")),
+  contacts: lazy(() => import("./BodyComponents/contacts")),
 };
 
 function getComponent(type: string) {
@@ -28,6 +29,7 @@ export default function BodyCompiler({
 }: bodyProps) {
   const sectionConfig = config?.["sections"];
   const theme = config?.["theme"];
+
   return (
     <main>
       {Object.values(

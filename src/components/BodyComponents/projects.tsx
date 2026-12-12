@@ -90,11 +90,11 @@ export default function BodyProjectsSection({
   return (
     <section
       id="project-section"
-      className="flex flex-wrap flex-col justify-center items-center gap-2 mt-32 w-full"
+      className="flex flex-wrap flex-col justify-center items-center gap-2 mt-20 md:mt-24 w-full"
       style={{ color: foregroundColor, ...projectThemesOverrides }}
       ref={containerRef}
     >
-      <h2 className="flex flex-wrap w-[90%] scroll-id-pointer" id={data?.id}>
+      <h2 className="flex flex-wrap w-[90%] scroll-id-pointer mb-16" id={data?.id}>
         <span className="section-header text-4xl font-bold">Projects</span>
       </h2>
       {content?.map((entry, index) => (

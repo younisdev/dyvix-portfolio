@@ -43,6 +43,18 @@
           "id": "string",
           "targetUser": "string",
           "content": "Array<{ repo: string, role: string }>"
+        },
+        "contacts": {
+          "type": "contacts",
+          "id": "string",
+          "foregroundColor": "color",
+          "heading": "string",
+          "subheading": "string",
+          "status": {
+            "text": "string",
+            "active": "boolean"
+          },
+          "content": "Array<{ type: string, label?: string, value?: string, url: string, icon?: string }>"
         }
       }
     }

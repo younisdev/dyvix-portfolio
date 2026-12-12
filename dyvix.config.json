@@ -37,7 +37,7 @@
           "label": "Contributions"
         },
         {
-          "href": "#contact",
+          "href": "#contacts",
           "label": "Contact"
         }
       ]
@@ -108,10 +108,6 @@
             ]
           },
           "title": "Frontend Software Engineer & UI Architect",
-          "status": {
-            "text": "Available for full-time & contract roles",
-            "active": true
-          },
           "foregroundColor": "#f8fafc"
         },
         "projects": {
@@ -188,6 +184,32 @@
             {
               "repo": "younisdev/inteligram",
               "role": "Founder"
+            }
+          ]
+        },
+        "contacts": {
+          "type": "contacts",
+          "id": "contacts",
+          "heading": "Get in Touch",
+          "subheading": "Let's build something high-performance together.",
+          "status": {
+            "text": "Available for full-time & contract roles",
+            "active": true
+          },
+          "content": [
+            {
+              "type": "Email",
+              "label": "Email",
+              "value": "younisdevx@gmail.com",
+              "url": "mailto:younisdevx@gmail.com",
+              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/maildotru.svg"
+            },
+            {
+              "type": "GitHub",
+              "label": "GitHub",
+              "value": "github.com/younisdev",
+              "url": "https://github.com/younisdev",
+              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg"
             }
           ]
         }
