@@ -1,6 +1,6 @@
 {
   "name": "Younis Ayoub",
-  "description": "Frontend software engineer building performant UI systems and developer tools.",
+  "description": "Full-Stack & Frontend Engineer building performant UI systems, component architectures, and developer tools.",
   "backgroundColor": "#0b0f17",
   "foregroundColor": "#f8fafc",
   "components": {
@@ -9,6 +9,8 @@
       "foregroundColor": "#f8fafc"
     },
     "nav": {
+      "theme": "singularity",
+      "header": "${name} Portfolio",
       "links": [
         {
           "href": "https://github.com/younisdev",
@@ -17,20 +19,18 @@
         },
         {
           "href": "mailto:younisdevx@gmail.com",
-          "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/maildotru.svg",
+          "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg",
           "label": "Email"
         }
       ],
-      "theme": "singularity",
-      "header": "${name} Portfolio",
       "sections": [
-        {
-          "href": "#projects",
-          "label": "Projects"
-        },
         {
           "href": "#skills",
           "label": "Skills"
+        },
+        {
+          "href": "#projects",
+          "label": "Projects"
         },
         {
           "href": "#contributions",
@@ -47,7 +47,10 @@
       "sections": {
         "hero": {
           "id": "hero",
-          "bio": "Building high-performance UI systems, custom component architectures, and dynamic React/TypeScript infrastructure.",
+          "type": "hero",
+          "title": "Frontend & UI Systems Architect",
+          "bio": "Building headless UI libraries, custom component architectures, and high-performance React & TypeScript infrastructure.",
+          "foregroundColor": "#f8fafc",
           "cta": [
             {
               "id": "Primary",
@@ -56,11 +59,10 @@
             },
             {
               "id": "Secondary",
-              "href": "#contributions",
-              "label": "View contributions"
+              "href": "#contacts",
+              "label": "Get in Touch"
             }
           ],
-          "type": "hero",
           "stack": {
             "id": "skills",
             "type": "marquee",
@@ -106,9 +108,7 @@
                 "text": "GitHub"
               }
             ]
-          },
-          "title": "Frontend Software Engineer & UI Architect",
-          "foregroundColor": "#f8fafc"
+          }
         },
         "projects": {
           "id": "projects",
@@ -118,6 +118,7 @@
               "img": "https://raw.githubusercontent.com/younisdev/dyvix-ui/main/src/static/logo.png",
               "name": "Dyvix UI",
               "role": "Founder & Lead Architect",
+              "description": "Headless, JSON-driven animated component UI library built for config-first and composable React apps.",
               "links": [
                 {
                   "icon": "github",
@@ -132,35 +133,45 @@
                   "link": "https://dyvix-ui.vercel.app/"
                 }
               ],
-              "stack": ["typescript", "react", "node", "css", "$Open Source"],
-              "points": [
-                "Scaled to 320+ PRs with 62+ open-source contributors.",
-                "Led the migration from JavaScript to a fully TypeScript codebase.",
-                "Built a dual API architecture supporting config-driven and composable workflows.",
-                "Built a custom multilayered L1/L2/L3 hardware-style caching protocol to optimize multi-level JSON lookups and CSS variables with a 94% performance improvement.",
-                "Architected dynamic Smart Props splitting to prevent wrapper animation conflicts.",
-                "Engineered an automatic TypeScript generator alongside CSS variable extraction and injection pipelines.",
-                "Architected JSON-driven documentation playgrounds."
+              "stack": [
+                "typescript",
+                "react",
+                "node",
+                "css",
+                "$Open Source"
               ],
-              "description": "Headless, JSON-Driven animated component UI library."
+              "points": [
+                "Scaled to 320+ PRs and 70+ open-source contributors with 1,000+ monthly npm downloads.",
+                "Led the end-to-end migration from JavaScript to a strictly typed TypeScript codebase.",
+                "Designed a dual-API architecture supporting both declarative JSON configs and composable JSX workflows.",
+                "Engineered a version-specific L1/L2/L3 caching pipeline for JSON configs and CSS variables, cutting lookup overhead by 94%.",
+                "Architected dynamic Smart Props splitting to isolate motion wrappers from DOM attributes and prevent animation conflicts.",
+                "Built an automated TypeScript declaration generator alongside a CSS variable extraction and injection pipeline."
+              ]
             },
             {
               "img": "https://raw.githubusercontent.com/younisdev/younisdev.github.io/refs/heads/main/static/inteligram-logo.png",
+              "name": "Inteligram",
+              "role": "Full-Stack Developer",
+              "description": "Full-stack social media platform featuring weighted feed ranking, JWT auth, and real-time WebSocket updates.",
               "links": [
                 {
                   "icon": "github",
                   "link": "https://github.com/younisdev/inteligram"
                 }
               ],
-              "name": "Inteligram",
-              "role": "Full-Stack Developer",
-              "stack": ["javascript", "react", "css", "django", "djangorest"],
-              "points": [
-                "Built a custom multi-metric feed ranking algorithm to dynamically score, weigh and surface content according to user engagement.",
-                "Architected secure JWT authentication pipelines and REST APIs using Django REST Framework.",
-                "Integrated WebSockets and infinite scroll loading for zero-latency real-time content delivery."
+              "stack": [
+                "javascript",
+                "react",
+                "css",
+                "django",
+                "djangorest"
               ],
-              "description": "Full-stack social media platform built with dynamic feed ranking and real-time updates"
+              "points": [
+                "Built a multi-metric feed ranking algorithm to dynamically score, weigh, and surface posts based on user engagement.",
+                "Architected stateless JWT authentication pipelines, rate limiting, and REST endpoints in Django REST Framework.",
+                "Integrated Django Channels WebSockets and infinite-scroll pagination for low-latency real-time reactions and updates."
+              ]
             }
           ]
         },
@@ -174,6 +185,10 @@
               "role": "Founder & Lead Architect"
             },
             {
+              "repo": "younisdev/dyvix-portfolio",
+              "role": "Founder & Lead Architect"
+            },
+            {
               "repo": "mdn/content",
               "role": "Open Source Contributor"
             },
@@ -183,13 +198,13 @@
             },
             {
               "repo": "younisdev/inteligram",
-              "role": "Founder"
+              "role": "Creator & Maintainer"
             }
           ]
         },
         "contacts": {
-          "type": "contacts",
           "id": "contacts",
+          "type": "contacts",
           "heading": "Get in Touch",
           "subheading": "Let's build something high-performance together.",
           "status": {
@@ -198,18 +213,19 @@
           },
           "content": [
             {
+              "url": "mailto:younisdevx@gmail.com",
+              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg",
               "type": "Email",
               "label": "Email",
               "value": "younisdevx@gmail.com",
-              "url": "mailto:younisdevx@gmail.com",
-              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/maildotru.svg"
+              "copyable": true
             },
             {
+              "url": "https://github.com/younisdev",
+              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg",
               "type": "GitHub",
               "label": "GitHub",
-              "value": "github.com/younisdev",
-              "url": "https://github.com/younisdev",
-              "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg"
+              "value": "github.com/younisdev"
             }
           ]
         }
