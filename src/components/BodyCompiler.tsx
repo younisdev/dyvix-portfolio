@@ -2,6 +2,12 @@
 
 import { lazy, Suspense } from "react";
 
+interface SectionData {
+  type: string;
+  id: string;
+  [key: string]: any;
+}
+
 interface bodyProps {
   config: Record<string, any>;
   tl?: gsap.core.Timeline | null;
@@ -18,6 +24,8 @@ const COMPONENT_MAP: Record<
   contacts: lazy(() => import("./BodyComponents/contacts")),
 };
 
+const SECTION_PRIORITY = ["hero", "projects", "contributions", "contacts"];
+
 function getComponent(type: string) {
   return COMPONENT_MAP[type];
 }
@@ -27,17 +35,21 @@ export default function BodyCompiler({
   tl,
   disableAnimation = false,
 }: bodyProps) {
-  const sectionConfig = config?.["sections"];
-  const theme = config?.["theme"];
+  const sections = Object.entries(
+    (config?.sections ?? {}) as Record<string, SectionData>
+  )
+    .sort(([a], [b]) => {
+      const idxA = SECTION_PRIORITY.indexOf(a);
+      const idxB = SECTION_PRIORITY.indexOf(b);
+      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+    })
+    .map(([, section]) => section);
+
+  const theme = config?.theme;
 
   return (
     <main>
-      {Object.values(
-        sectionConfig as Record<
-          string,
-          { type: string; id: string; [key: string]: any }
-        >,
-      )?.map((section) => {
+      {sections.map((section) => {
         const SectionComponent = getComponent(section.type);
         if (!SectionComponent) {
           console.warn(`Component type "${section.type}" is not registered.`);
@@ -50,7 +62,7 @@ export default function BodyCompiler({
               data={section}
               theme={theme}
               tl={tl}
-              {...(disableAnimation && { disableAnimation: disableAnimation })}
+              {...(disableAnimation && { disableAnimation })}
             />
           </Suspense>
         );
