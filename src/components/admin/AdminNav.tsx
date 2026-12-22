@@ -14,7 +14,7 @@ interface DyvixAdminNav {
 export default function AdminNav({ items }: DyvixAdminNav) {
   return (
     <DyvixNav
-      animation={null}
+      animation={"bounce"}
       microanimation={"glitch"}
       brand={{ label: "Dyvix Protofolio Admin" }}
       items={items}
@@ -50,7 +50,7 @@ export default function AdminNav({ items }: DyvixAdminNav) {
         "--dyvix-nav-position": "sticky",
         "--dyvix-nav-top": "1.25rem",
         "--dyvix-nav-z-index": 1000,
-        "--dyvix-nav-margin": "0 auto",
+        "--dyvix-nav-margin": "1rem auto",
         "--dyvix-nav-menu-flex-direction": "row",
         "--dyvix-nav-menu-align-items": "center",
         "--dyvix-nav-menu-gap": "1.25rem",

@@ -36,7 +36,7 @@ export default function BodyCompiler({
   disableAnimation = false,
 }: bodyProps) {
   const sections = Object.entries(
-    (config?.sections ?? {}) as Record<string, SectionData>
+    (config?.sections ?? {}) as Record<string, SectionData>,
   )
     .sort(([a], [b]) => {
       const idxA = SECTION_PRIORITY.indexOf(a);

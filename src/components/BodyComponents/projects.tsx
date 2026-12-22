@@ -94,7 +94,10 @@ export default function BodyProjectsSection({
       style={{ color: foregroundColor, ...projectThemesOverrides }}
       ref={containerRef}
     >
-      <h2 className="flex flex-wrap w-[90%] scroll-id-pointer mb-16" id={data?.id}>
+      <h2
+        className="flex flex-wrap w-[90%] scroll-id-pointer mb-16"
+        id={data?.id}
+      >
         <span className="section-header text-4xl font-bold">Projects</span>
       </h2>
       {content?.map((entry, index) => (
