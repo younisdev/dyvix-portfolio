@@ -81,40 +81,37 @@ export default function BodyContactSection({
   const canSendEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient);
   const [showMessageForm, setShowMessageForm] = React.useState(false);
 
-  useGSAP(
-    () => {
-      if (
-        disableAnimation ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        return;
-      }
+  useGSAP(() => {
+    if (
+      disableAnimation ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
-      const animatedElements = containerRef.current?.querySelectorAll(
-        ".contact-status, .contact-header, .subheading, .contact-link, .contact-or, .contact-message-trigger",
-      );
+    const animatedElements = containerRef.current?.querySelectorAll(
+      ".contact-status, .contact-header, .subheading, .contact-link, .contact-or, .contact-message-trigger",
+    );
 
-      if (!animatedElements?.length) return;
+    if (!animatedElements?.length) return;
 
-      gsap.fromTo(
-        animatedElements,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 82%",
-            toggleActions: "play none none reverse",
-          },
+    gsap.fromTo(
+      animatedElements,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        stagger: 0.3,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 82%",
+          toggleActions: "play none none reverse",
         },
-      );
-    },
-    { scope: containerRef, dependencies: [disableAnimation] },
-  );
+      },
+    );
+  }, [disableAnimation]);
 
   return (
     <section
