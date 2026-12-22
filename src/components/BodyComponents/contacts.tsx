@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DyvixModal } from "dyvix-ui";
+import contactThemes from "../../../registery/contact/theme.json";
+import { parseThemePropertyconfig } from "@/app/utils";
 
 interface ContactItem {
   type?: string;
@@ -67,9 +69,18 @@ export default function BodyContactSection({
   data,
   globalForegroundColor,
   disableAnimation = false,
+  theme,
 }: ContactProps) {
   const foregroundColor =
     data?.foregroundColor || globalForegroundColor || "#f8fafc";
+
+  const themeProperties = contactThemes.find(
+    (ele) => ele.theme === theme,
+  )?.properties;
+  const overrides = parseThemePropertyconfig(
+    themeProperties as Record<string, any>,
+    "contact",
+  );
   const content = data?.content ?? EMPTY_CONTENT;
   const containerRef = React.useRef<HTMLElement>(null);
   const mailtoContact = content.find((item) => {
@@ -119,7 +130,7 @@ export default function BodyContactSection({
       ref={containerRef}
       aria-labelledby={`${data?.id || "contacts"}-heading`}
       className="flex w-full flex-col items-center gap-6 px-5 py-24"
-      style={{ color: foregroundColor }}
+      style={{ color: foregroundColor, ...overrides }}
     >
       {data.status?.text && (
         <p
