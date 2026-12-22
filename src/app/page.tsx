@@ -21,8 +21,6 @@ export const jetbrainsMono = JetBrains_Mono({
 
 export default async function Home() {
   const config = await getActiveConfig();
-
-  console.log(config);
   const backgroundColor = config["backgroundColor"] || "#17160b";
 
   return (
