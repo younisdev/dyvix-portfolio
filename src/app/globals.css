@@ -464,6 +464,77 @@ body {
 .contribution-item .contribution-tags .contribution-tag-item:hover {
   transform: scale(1.1);
 }
+footer {
+  display: var(--dyvix-footer-display, flex);
+  width: var(--dyvix-footer-width, 100%);
+  height: var(--dyvix-footer-height, fit-content);
+  padding: var(--dyvix-footer-padding, 2rem 1.5rem);
+  gap: var(--dyvix-footer-gap, 2rem);
+  background: var(--dyvix-footer-bg, rgba(125, 147, 167, 0.03));
+  color: var(--dyvix-footer-color, #f8fafc);
+  letter-spacing: var(--dyvix-footer-letter-spacing, normal);
+  border-radius: var(--dyvix-footer-border-radius, 1rem);
+  border: var(--dyvix-footer-border-width, 3px)
+    var(--dyvix-footer-border-style, solid)
+    var(--dyvix-footer-border-color, rgba(86, 86, 86, 0.12));
+  box-shadow: var(--dyvix-footer-box-shadow, 0 0 16px rgba(56, 189, 248, 0.25));
+  font-family: var(--dyvix-footer-font-family, inherit);
+  font-size: var(--dyvix-footer-font-size, 15px);
+  font-weight: var(--dyvix-footer-font-weight, 500);
+  mask-image: var(--dyvix-footer-mask-image, none);
+  transition: var(
+    --dyvix-footer-transition,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease
+  );
+}
+
+footer:hover {
+  background: var(
+    --dyvix-footer-hover-bg,
+    var(--dyvix-footer-bg, rgba(125, 147, 167, 0.03))
+  );
+  color: var(--dyvix-footer-hover-color, var(--dyvix-footer-color, #f8fafc));
+  transform: var(--dyvix-footer-hover-transform, none);
+  border-width: var(
+    --dyvix-footer-hover-border-width,
+    var(--dyvix-footer-border-width, 3px)
+  );
+  border-style: var(
+    --dyvix-footer-hover-border-style,
+    var(--dyvix-footer-border-style, solid)
+  );
+  border-radius: var(
+    --dyvix-footer-hover-border-radius,
+    var(--dyvix-footer-border-radius, 1rem)
+  );
+  border-color: var(
+    --dyvix-footer-hover-border-color,
+    rgba(56, 189, 248, 0.35)
+  );
+  box-shadow: var(
+    --dyvix-footer-hover-box-shadow,
+    0 0 24px rgba(56, 189, 248, 0.35)
+  );
+}
+
+.footer-links a,
+.footer-socials a {
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--dyvix-footer-link-hover-color, #38bdf8);
+  opacity: 1;
+}
+
+.footer-socials a:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
 .preset-container {
   display: flex;
   flex-wrap: wrap;

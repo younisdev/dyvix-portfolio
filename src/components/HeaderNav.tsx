@@ -32,28 +32,38 @@ export default function HeaderNav({ config, tl, debug = false }: headerProps) {
   const socialLinks = config?.links ?? [];
   const sectionOffset = sections.length;
 
-  useGSAP(() => {
-    if (!brandRef.current || !linksRef.current || !tl) return;
-    const tempDuration = 1;
-    const delay = tempDuration;
+  useGSAP(
+    () => {
+      if (!tl || !brandRef.current) return;
 
-    tl.fromTo(
-      brandRef.current,
-      { y: -15, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: delay },
-    );
-    tl.fromTo(
-      linksRef.current,
-      { y: -15, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.05,
-        ease: "power2.out",
-      },
-    );
-  });
+      const targets = linksRef.current.filter(Boolean);
+      tl.fromTo(
+        brandRef.current,
+        { y: -15, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.15, ease: "power2.out" },
+      );
+
+      if (targets.length > 0) {
+        tl.fromTo(
+          targets,
+          { y: -15, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.15,
+            stagger: 0.03,
+            ease: "power2.out",
+          },
+          "<0.05",
+        );
+      }
+    },
+    {
+      scope: navRef,
+      dependencies: [tl, sections.length, socialLinks.length],
+      revertOnUpdate: true,
+    },
+  );
 
   React.useLayoutEffect(() => {
     const ele = navRef.current;

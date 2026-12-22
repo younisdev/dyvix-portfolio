@@ -7,6 +7,7 @@ import LoadingWrapper from "@/components/LoadingWrapper";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import BodyCompiler from "@/components/BodyCompiler";
 import ClientBodyStyling from "./client";
+import FooterSection from "@/components/footer";
 
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -20,6 +21,8 @@ export const jetbrainsMono = JetBrains_Mono({
 
 export default async function Home() {
   const config = await getActiveConfig();
+
+  console.log(config);
   const backgroundColor = config["backgroundColor"] || "#17160b";
 
   return (
@@ -30,6 +33,7 @@ export default async function Home() {
       <LoadingWrapper config={config?.["components"]?.["loading"]}>
         <HeaderNav config={config?.["components"]?.["nav"]} />
         <BodyCompiler config={config?.["components"]?.["body"]} />
+        <FooterSection config={config?.["components"]?.["footer"]} />
       </LoadingWrapper>
     </div>
   );

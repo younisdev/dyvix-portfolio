@@ -1,12 +1,24 @@
+const sysVars: Record<string, () => string> = {
+  date: () => new Date().toISOString().split("T")[0],
+  year: () => String(new Date().getFullYear()),
+  day: () => String(new Date().getDate()),
+  month: () => String(new Date().getMonth() + 1),
+};
+
 export function parseMainConfigVars<T extends object>(config: T): T {
   const variables = config as Record<string, unknown>;
 
   function interpolate(value: unknown): unknown {
     if (typeof value === "string") {
-      return value.replace(/\$\{(\w+)\}/g, (_, key: string) => {
-        const replacement = variables[key];
-        return replacement == null ? "" : String(replacement);
-      });
+      return value.replace(
+        /\$\{(%?)(\w+)\1\}/g,
+        (match, isSys, key: string) => {
+          const replacement = isSys
+            ? sysVars[key.toLowerCase()]?.()
+            : variables[key];
+          return replacement == null ? match : String(replacement);
+        },
+      );
     }
 
     if (Array.isArray(value)) {

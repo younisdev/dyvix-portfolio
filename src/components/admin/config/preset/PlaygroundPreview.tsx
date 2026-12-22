@@ -2,6 +2,7 @@
 
 import { parseMainConfigVars } from "@/app/utils";
 import BodyCompiler from "@/components/BodyCompiler";
+import FooterSection from "@/components/footer";
 import HeaderNav from "@/components/HeaderNav";
 import LoadingWrapper from "@/components/LoadingWrapper";
 import React from "react";
@@ -38,6 +39,11 @@ const MemomizedPlaygroundBody = React.memo(function PlaygroundBody({
       <HeaderNav config={config?.["components"]?.["nav"]} debug tl={tl} />
       <BodyCompiler
         config={config?.["components"]?.["body"]}
+        tl={tl}
+        disableAnimation
+      />
+      <FooterSection
+        config={config?.["components"]?.["footer"]}
         tl={tl}
         disableAnimation
       />
