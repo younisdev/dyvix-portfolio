@@ -18,7 +18,7 @@ interface headerProps {
 export default function HeaderNav({ config, tl, debug = false }: headerProps) {
   const navRef = React.useRef<HTMLDivElement>(null);
   const brandRef = React.useRef<HTMLDivElement>(null);
-  const linksRef = React.useRef<(HTMLDivElement | null)[]>([]);
+  const linksRef = React.useRef<(HTMLLIElement | null)[]>([]);
   const theme = config?.["theme"] || "";
   const themeProperties = navThemes.find(
     (ele) => ele.theme === theme,
@@ -104,7 +104,7 @@ export default function HeaderNav({ config, tl, debug = false }: headerProps) {
         animation={"drop"}
       >
         <DyvixNav.Brand ref={brandRef}>{config?.header}</DyvixNav.Brand>
-        <div className="flex item-center justify-between w-full gap-4">
+        <div className="flex items-center justify-between w-full gap-4">
           {sections && (
             <DyvixNav.Menu>
               {sections.map((section: Record<string, any>, index: number) => (
