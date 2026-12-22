@@ -133,13 +133,7 @@
                   "link": "https://dyvix-ui.vercel.app/"
                 }
               ],
-              "stack": [
-                "typescript",
-                "react",
-                "node",
-                "css",
-                "$Open Source"
-              ],
+              "stack": ["typescript", "react", "node", "css", "$Open Source"],
               "points": [
                 "Scaled to 320+ PRs and 70+ open-source contributors with 1,000+ monthly npm downloads.",
                 "Led the end-to-end migration from JavaScript to a strictly typed TypeScript codebase.",
@@ -160,13 +154,7 @@
                   "link": "https://github.com/younisdev/inteligram"
                 }
               ],
-              "stack": [
-                "javascript",
-                "react",
-                "css",
-                "django",
-                "djangorest"
-              ],
+              "stack": ["javascript", "react", "css", "django", "djangorest"],
               "points": [
                 "Built a multi-metric feed ranking algorithm to dynamically score, weigh, and surface posts based on user engagement.",
                 "Architected stateless JWT authentication pipelines, rate limiting, and REST endpoints in Django REST Framework.",

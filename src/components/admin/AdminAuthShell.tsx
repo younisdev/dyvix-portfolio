@@ -94,6 +94,8 @@ export default function AdminAuthShell({ children }: AdminAuthShellProps) {
       dyvixToast.error(result.error);
     }
   }
+
+  // To do revert in V0.6.3 dynamic position/allow click through
   return (
     <div>
       <ClientBodyStyling backgroundColor={"#0b0f17"} />
@@ -124,15 +126,26 @@ export default function AdminAuthShell({ children }: AdminAuthShellProps) {
         }
       />
       {!isAuthenticated ? (
-        <DyvixModal
-          style={{ zIndex: 500 }}
-          onSubmit={(data) => {
-            HandleSubmitData(data);
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "calc(100vh - 5rem)",
+            padding: "1rem",
           }}
-          overrides={MODAL_OVERRIDES}
-          title={authMethod === "login" ? "Login" : "Register"}
-          preset={authMethod === "login" ? "Login" : "Register"}
-        />
+        >
+          <DyvixModal
+            key={`${authMethod}`}
+            dynamicPositioning={false}
+            onSubmit={(data) => {
+              void HandleSubmitData(data);
+            }}
+            overrides={MODAL_OVERRIDES}
+            title={authMethod === "login" ? "Login" : "Register"}
+            preset={authMethod === "login" ? "Login" : "Register"}
+          />
+        </div>
       ) : (
         children
       )}

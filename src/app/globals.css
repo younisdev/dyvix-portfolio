@@ -638,6 +638,9 @@ body {
   background: #082382;
   transform: scale(0.9);
 }
+.dyvix-modal-close {
+  z-index: 1000;
+}
 @media screen and (max-width: 1024px) {
   .preset-editor-container {
     flex-direction: column;
