@@ -38,14 +38,10 @@ const MemomizedPlaygroundBody = React.memo(function PlaygroundBody({
     <div className="playground-scroll">
       <HeaderNav config={config?.["components"]?.["nav"]} debug tl={tl} />
       <BodyCompiler
+        disableAnimation
+        tl={tl}
         config={config?.["components"]?.["body"]}
-        tl={tl}
-        disableAnimation
-      />
-      <FooterSection
-        config={config?.["components"]?.["footer"]}
-        tl={tl}
-        disableAnimation
+        footerConfig={config?.["components"]?.["footer"]}
       />
     </div>
   );

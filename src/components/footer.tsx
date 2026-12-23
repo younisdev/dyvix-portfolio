@@ -65,7 +65,9 @@ export default function FooterSection({
       ].filter(Boolean);
 
       if (disableAnimation || prefersReducedMotion) {
-        gsap.set([footer, ...targets], { clearProps: "opacity,visibility,transform" });
+        gsap.set([footer, ...targets], {
+          clearProps: "opacity,visibility,transform",
+        });
         return;
       }
 
