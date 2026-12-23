@@ -48,31 +48,15 @@ export default function FooterSection({
       window.removeEventListener("load", refresh);
     };
   }, []);
+
   useGSAP(
     () => {
-      if (
-        disableAnimation ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        !containerRef.current
-      ) {
-        return;
-      }
+      const footer = containerRef.current;
+      if (!footer) return;
 
-      const footerTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom bottom",
-          invalidateOnRefresh: true,
-          toggleActions: "play none none reverse",
-        },
-      });
-
-      footerTl.fromTo(
-        containerRef.current,
-        { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" },
-      );
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
       const targets = [
         ...infoRef.current,
@@ -80,15 +64,41 @@ export default function FooterSection({
         ...socialsRef.current,
       ].filter(Boolean);
 
+      if (disableAnimation || prefersReducedMotion) {
+        gsap.set([footer, ...targets], { clearProps: "opacity,visibility,transform" });
+        return;
+      }
+
+      gsap.set(footer, { autoAlpha: 0, y: 16 });
       if (targets.length > 0) {
-        footerTl.fromTo(
+        gsap.set(targets, { autoAlpha: 0, y: 12 });
+      }
+
+      const footerTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: footer,
+          start: "top 95%",
+          end: "bottom bottom",
+          once: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      footerTl.to(footer, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.35,
+        ease: "power2.out",
+      });
+
+      if (targets.length > 0) {
+        footerTl.to(
           targets,
-          { autoAlpha: 0, y: 12 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.3,
-            stagger: 0.04,
+            duration: 0.35,
+            stagger: 0.06,
             ease: "power2.out",
           },
           "<0.08",
@@ -97,12 +107,14 @@ export default function FooterSection({
     },
     {
       scope: containerRef,
+      revertOnUpdate: true,
       dependencies: [disableAnimation, config?.links, config?.socials],
     },
   );
 
   return (
     <footer
+      style={overrides}
       ref={containerRef}
       className="w-full h-fit mt-3 flex flex-col md:flex-row items-stretch justify-around gap-8 px-6 py-8"
     >

@@ -1,6 +1,7 @@
 "use client";
 
 import { lazy, Suspense } from "react";
+import FooterSection from "./footer";
 
 interface SectionData {
   type: string;
@@ -10,6 +11,7 @@ interface SectionData {
 
 interface bodyProps {
   config: Record<string, any>;
+  footerConfig: Record<string, any>;
   tl?: gsap.core.Timeline | null;
   disableAnimation?: boolean;
 }
@@ -33,6 +35,7 @@ function getComponent(type: string) {
 export default function BodyCompiler({
   config,
   tl,
+  footerConfig,
   disableAnimation = false,
 }: bodyProps) {
   const sections = Object.entries(
@@ -48,25 +51,33 @@ export default function BodyCompiler({
   const theme = config?.theme;
 
   return (
-    <main>
-      {sections.map((section) => {
-        const SectionComponent = getComponent(section.type);
-        if (!SectionComponent) {
-          console.warn(`Component type "${section.type}" is not registered.`);
-          return null;
-        }
+    <Suspense fallback={null}>
+      <main>
+        {sections.map((section) => {
+          const SectionComponent = getComponent(section.type);
 
-        return (
-          <Suspense key={section.id} fallback={null}>
+          if (!SectionComponent) {
+            console.warn(`Component type "${section.type}" is not registered.`);
+            return null;
+          }
+
+          return (
             <SectionComponent
+              key={section.id}
               data={section}
               theme={theme}
               tl={tl}
               {...(disableAnimation && { disableAnimation })}
             />
-          </Suspense>
-        );
-      })}
-    </main>
+          );
+        })}
+      </main>
+
+      <FooterSection
+        config={footerConfig}
+        tl={tl}
+        disableAnimation={disableAnimation}
+      />
+    </Suspense>
   );
 }

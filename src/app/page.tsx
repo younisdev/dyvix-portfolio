@@ -30,8 +30,11 @@ export default async function Home() {
       <ClientBodyStyling backgroundColor={backgroundColor} />
       <LoadingWrapper config={config?.["components"]?.["loading"]}>
         <HeaderNav config={config?.["components"]?.["nav"]} />
-        <BodyCompiler config={config?.["components"]?.["body"]} />
-        <FooterSection config={config?.["components"]?.["footer"]} />
+
+        <BodyCompiler
+          config={config?.["components"]?.["body"]}
+          footerConfig={config?.["components"]?.["footer"]}
+        />
       </LoadingWrapper>
     </div>
   );
