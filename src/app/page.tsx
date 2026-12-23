@@ -7,7 +7,6 @@ import LoadingWrapper from "@/components/LoadingWrapper";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import BodyCompiler from "@/components/BodyCompiler";
 import ClientBodyStyling from "./client";
-import FooterSection from "@/components/footer";
 
 export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],

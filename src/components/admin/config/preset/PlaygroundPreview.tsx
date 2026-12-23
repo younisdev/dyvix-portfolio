@@ -2,7 +2,6 @@
 
 import { parseMainConfigVars } from "@/app/utils";
 import BodyCompiler from "@/components/BodyCompiler";
-import FooterSection from "@/components/footer";
 import HeaderNav from "@/components/HeaderNav";
 import LoadingWrapper from "@/components/LoadingWrapper";
 import React from "react";
