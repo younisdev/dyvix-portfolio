@@ -51,6 +51,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${title} portfolio preview`,
+        },
+      ],
     },
   };
 }

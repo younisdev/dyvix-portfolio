@@ -57,6 +57,14 @@
           "content": "Array<{ type: string, label?: string, value?: string, url: string, icon?: string }>"
         }
       }
+    },
+    "footer": {
+      "theme": "theme",
+      "copyright": "string",
+      "tagline": "string",
+      "links": "Array<{ href: string, label: string }>",
+      "socials": "Array<{ href: string, icon: string, label: string }>",
+      "source": "{ label: string, href: string }"
     }
   }
 }

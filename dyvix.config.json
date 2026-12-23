@@ -218,6 +218,41 @@
           ]
         }
       }
+    },
+    "footer": {
+      "theme": "singularity",
+      "copyright": "Copyright ©${%year%} ${name}. All rights reserved.",
+      "tagline": "Built with Next.js, TypeScript & Dyvix UI",
+      "links": [
+        {
+          "href": "#skills",
+          "label": "Skills"
+        },
+        {
+          "href": "#projects",
+          "label": "Projects"
+        },
+        {
+          "href": "#contributions",
+          "label": "Contributions"
+        },
+        {
+          "href": "#contacts",
+          "label": "Contact"
+        }
+      ],
+      "socials": [
+        {
+          "href": "https://github.com/younisdev",
+          "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/github.svg",
+          "label": "GitHub"
+        },
+        {
+          "href": "mailto:younisdevx@gmail.com",
+          "icon": "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg",
+          "label": "Email"
+        }
+      ]
     }
   }
 }
